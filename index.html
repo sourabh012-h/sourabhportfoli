@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sourabh Sanjay Mate — Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --panel: rgba(255,255,255,0.04);
+    --glass: rgba(255,255,255,0.08);
+    --muted: #cfd6da;
+    --tag-bg: rgba(255,255,255,0.1);
+    --rainbow: linear-gradient(90deg, #ff6ec7, #ffdd00, #33ff99, #3399ff, #cc66ff);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:"Poppins",system-ui,Arial;
+    color:#f1f5f7;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* Fixed background layer (will scale on scroll) */
+  .bg{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:120%;
+    height:120%;
+    max-width:none;
+    max-height:none;
+    transform: translate(-50%,-50%) scale(1);
+    background-image: url('https://static.vecteezy.com/system/resources/thumbnails/024/025/503/small_2x/notebook-computer-or-laptop-and-stack-of-books-on-glowing-abstract-blue-neon-in-background-created-by-generative-ai-technology-photo.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index:-2;
+    will-change: transform, filter;
+    transition: filter 300ms linear;
+  }
+
+  /* dark overlay to keep text readable */
+  .bg-overlay{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    background: rgba(10,14,16,0.6); /* darker overlay by default */
+    z-index:-1;
+    pointer-events:none;
+    transition: background 300ms linear;
+  }
+
+  .container{max-width:1100px;margin:0 auto;padding:40px 20px;position:relative;z-index:2;}
+
+  /* rainbow text */
+  .rainbow-text{
+    background: var(--rainbow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display:inline-block;
+  }
+
+  /* HERO */
+  .hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+  .title{font-family:"Montserrat";font-size:42px;font-weight:800;margin-bottom:10px}
+  .subtitle{color:var(--muted);margin-bottom:20px;font-size:18px}
+
+  /* Section */
+  section{padding:50px 0}
+  .section-title{
+    font-family:"Montserrat";
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:20px;
+  }
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .glass{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.45);
+    transition:transform 0.28s ease, box-shadow 0.28s ease;
+    backdrop-filter: blur(4px);
+  }
+  .glass:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.55)}
+  .muted{color:var(--muted);font-size:14px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .tag{background:var(--tag-bg);padding:6px 10px;border-radius:8px;font-size:13px}
+
+  footer{text-align:center;padding:25px 0;color:var(--muted)}
+
+  /* small responsiveness */
+  @media (max-width:720px){
+    .title{font-size:30px}
+    .hero{padding-top:30px;padding-bottom:30px}
+    .container{padding:28px 16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Background elements -->
+<div class="bg" id="bgLayer" aria-hidden="true"></div>
+<div class="bg-overlay" id="bgOverlay" aria-hidden="true"></div>
+
+<div class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="title rainbow-text">Sourabh Sanjay Mate</h1>
+    <p class="subtitle">Full Stack Web Developer • Frontend Enthusiast</p>
+
+  </div>
+
+  <!-- About Me -->
+  <section>
+    <h2 class="section-title rainbow-text">About Me</h2>
+    <div class="glass">
+      <p>I’m a <b class="rainbow-text">Full Stack Web Developer</b> and <b class="rainbow-text">Frontend Enthusiast</b> from Pune, India.</p>
+      <p>💻 Skilled in <b>ReactJS, Angular and JavaScript</b>, with hands-on experience in building <b>real-world projects</b> like E-commerce platforms and Blood Bank systems.</p>
+      <p>🚀 Always exploring <b>Cloud Computing, AI/ML, and Data Analytics</b> while focusing on <b>clean code, responsive UI, and team collaboration</b>.</p>
+      <p>✨ Passionate about continuous learning and open to collaboration opportunities. Feel free to connect or collaborate!</p>
+    </div>
+  </section>
+
+  <!-- Core Tech Stack -->
+  <section>
+    <h2 class="section-title rainbow-text">Core Tech Stack</h2>
+    <div class="grid">
+      <div class="glass">
+        <ul>
+          <li>Frontend: HTML5, CSS3, JavaScript, TypeScript, Bootstrap, Angular, ReactJS</li>
+          <li>Backend: Java, Python, SQL, Django</li>
+          <li>API: RESTful API Integration</li>
+        </ul>
+      </div>
+      <div class="glass">
+        <ul>
+          <li>Tools & Platforms: Git, GitHub, Cloud Computing</li>
+          <li>Additional Interests: AI/ML, Data Analytics</li>
+          <li>Best Practices: Responsive Web Design, Frontend Optimization, Version Control, Agile Collaboration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <h2 class="section-title rainbow-text">Projects</h2>
+    <div class="grid">
+      <div class="glass">
+        <h3 class="rainbow-text">Employee Management System</h3>
+        <p class="muted">Jul 2022 – Oct 2022</p>
+        <p>Attendance tracking, payroll automation, role-based access control.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span></div>
+      </div>
+      <div class="glass">
+        <h3 class="rainbow-text">Driver Drowsiness & Yawn Alert</h3>
+        <p class="muted">Jun 2023 – Mar 2024</p>
+        <p>Real-time facial detection and instant alerts to prevent accidents.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Computer Vision</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <h2 class="section-title rainbow-text">Experience</h2>
+    <div class="glass">
+      <h3 class="rainbow-text">Software Testing Intern – iSTUDIO</h3>
+      <p class="muted">16th September, 2025</p>
+      <p>Completed a Software Testing Internship at iSTUDIO, gaining experience in testing methodologies, bug reporting, and QA best practices.</p>
+    </div>
+    <br>
+    <div class="glass">
+      <h3 class="rainbow-text">Web Developer Intern – Teachnook</h3>
+      <p class="muted">Feb 2023 – Apr 2023</p>
+      <p>Developed a Weather Forecast App with REST APIs, backend in Java, frontend using modern web technologies.</p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section>
+    <h2 class="section-title rainbow-text">Education</h2>
+    <div class="grid">
+      <div class="glass"><b class="rainbow-text">Dr. D Y Patil School of Engineering</b><br><span class="muted">B.E. Computer Science, 2021–2024</span></div>
+      <div class="glass"><b class="rainbow-text">Shri Sayajinath Maharaj Vidyalaya</b><br><span class="muted">12th Science, 2019–2020</span></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <h2 class="section-title rainbow-text">Contact</h2>
+    <div class="grid">
+      <div class="glass">📧 <span class="rainbow-text">Email:</span> sourabhmate01@gmail.com</div>
+      <div class="glass">🔗 <span class="rainbow-text">GitHub:</span> github.com/sourabh012-h</div>
+      <div class="glass">💼 <span class="rainbow-text">LinkedIn:</span> linkedin.com/in/sourabh-mate-a4431631a</div>
+      <div class="glass">📞 <span class="rainbow-text">Phone:</span> +91 7499750452</div>
+    </div>
+  </section>
+
+  <footer>© 2025 <span class="rainbow-text">Sourabh Sanjay Mate</span> | Built with ❤️</footer>
+</div>
+
+<script>
+  // Smooth, performant background zoom on scroll
+  (function(){
+    const bg = document.getElementById('bgLayer');
+    const overlay = document.getElementById('bgOverlay');
+    let ticking = false;
+
+    // configuration: max scale increase (e.g. 0.15 => 15%)
+    const MAX_SCALE_DELTA = 0.15;
+
+    function update(){
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      // avoid div by zero
+      const progress = docHeight > 0 ? (scrollY / docHeight) : 0;
+      // Use easing (sin) for smoother feel
+      const eased = Math.sin(progress * Math.PI * 0.5); // 0..1
+      const scale = 1 + eased * MAX_SCALE_DELTA;
+
+      // Apply scale and a subtle extra translateZ to trigger GPU compositing
+      bg.style.transform = `translate(-50%,-50%) scale(${scale})`;
+
+      // Optionally tweak overlay darkness slightly (darker when zoomed)
+      const overlayAlpha = 0.55 + eased * 0.25; // from 0.55 to ~0.8
+      overlay.style.background = `rgba(10,14,16,${overlayAlpha})`;
+
+      ticking = false;
+    }
+
+    function onScroll(){
+      if (!ticking){
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, {passive:true});
+    // initial update on load
+    update();
+  })();
+</script>
+
+</body>
+</html>
